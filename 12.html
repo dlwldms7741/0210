@@ -3,21 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>2026 AI 서비스 기능별 대백과 (Light Ver.)</title>
+    <title>2026 AI 서비스 기능별 대백과 (Final)</title>
     <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
     <style>
-        /* === 1. 디자인 변수 (화이트 테마 적용) === */
+        /* === 디자인 변수 (화이트 테마 유지) === */
         :root {
-            --bg-body: #f8fafc;       /* 밝은 회색 배경 (눈이 편안함) */
-            --bg-card: #ffffff;       /* 카드 배경 (완전 흰색) */
-            --primary: #2563eb;       /* 메인 파란색 (좀 더 선명하게) */
-            --primary-light: #eff6ff; /* 연한 파란색 배경 */
-            --text-main: #1e293b;     /* 메인 텍스트 (진한 남색) */
-            --text-sub: #64748b;      /* 서브 텍스트 (회색) */
-            --border: #e2e8f0;        /* 테두리 색상 (연한 회색) */
-            --accent: #7c3aed;        /* 보라색 포인트 */
-            --success: #059669;       /* 장점 (초록) */
-            --danger: #e11d48;        /* 단점 (빨강) */
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+            --primary: #2563eb;
+            --primary-light: #eff6ff;
+            --text-main: #1e293b;
+            --text-sub: #64748b;
+            --border: #e2e8f0;
+            --accent: #7c3aed;
+            --success: #059669;
+            --danger: #e11d48;
         }
 
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Pretendard', sans-serif; }
@@ -29,7 +29,7 @@
             padding-bottom: 60px;
         }
 
-        /* === 2. 헤더 디자인 (깔끔한 흰색 그라데이션) === */
+        /* 헤더 */
         header {
             background: #ffffff;
             padding: 3rem 1rem 2rem;
@@ -41,17 +41,17 @@
             font-size: 2.2rem;
             font-weight: 800;
             margin-bottom: 0.5rem;
-            background: linear-gradient(to right, #2563eb, #9333ea); /* 파랑-보라 그라데이션 텍스트 */
+            background: linear-gradient(to right, #2563eb, #9333ea);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
         }
         header p { color: var(--text-sub); font-size: 1.1rem; }
 
-        /* === 3. 탭 네비게이션 === */
+        /* 탭 네비게이션 */
         .tabs-container {
             position: sticky;
             top: 0;
-            background: rgba(255, 255, 255, 0.9); /* 반투명 흰색 */
+            background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(8px);
             padding: 1rem 0;
             z-index: 100;
@@ -64,7 +64,7 @@
             justify-content: center;
             gap: 0.5rem;
             flex-wrap: wrap;
-            max-width: 1200px;
+            max-width: 1300px;
             margin: 0 auto;
             padding: 0 1rem;
         }
@@ -73,197 +73,113 @@
             background: #ffffff;
             border: 1px solid var(--border);
             color: var(--text-sub);
-            padding: 0.6rem 1.2rem;
+            padding: 0.5rem 1rem;
             border-radius: 99px;
             cursor: pointer;
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             font-weight: 600;
             transition: all 0.2s ease;
-            box-shadow: 0 1px 2px rgba(0,0,0,0.05);
+            white-space: nowrap;
         }
 
-        .tab-btn:hover {
-            background: #f1f5f9;
-            color: var(--text-main);
-            border-color: #cbd5e1;
-        }
-
+        .tab-btn:hover { background: #f1f5f9; color: var(--text-main); border-color: #cbd5e1; }
         .tab-btn.active {
-            background: var(--primary);
-            color: white;
-            border-color: var(--primary);
+            background: var(--primary); color: white; border-color: var(--primary);
             box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
         }
 
-        /* === 4. 서브 탭 (기타 메뉴용) === */
+        /* 서브 탭 */
         .sub-tabs-wrapper {
-            background: #f1f5f9; /* 아주 연한 회색 */
+            background: #f1f5f9;
             border-bottom: 1px solid var(--border);
             overflow: hidden;
             height: 0;
             opacity: 0;
             transition: all 0.3s ease;
         }
-        
-        .sub-tabs-wrapper.open {
-            height: auto;
-            opacity: 1;
-            padding: 1rem 0;
-        }
-
+        .sub-tabs-wrapper.open { height: auto; opacity: 1; padding: 1rem 0; }
         .sub-tabs {
-            display: flex;
-            justify-content: center;
-            gap: 0.5rem;
-            flex-wrap: wrap;
-            max-width: 1000px;
-            margin: 0 auto;
+            display: flex; justify-content: center; gap: 0.5rem; flex-wrap: wrap;
+            max-width: 1000px; margin: 0 auto;
         }
-
         .sub-tab-btn {
-            background: #ffffff;
-            border: 1px solid var(--border);
-            color: var(--text-sub);
-            padding: 0.4rem 1rem;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            cursor: pointer;
-            transition: all 0.2s;
+            background: #ffffff; border: 1px solid var(--border); color: var(--text-sub);
+            padding: 0.4rem 1rem; border-radius: 8px; font-size: 0.85rem; cursor: pointer; transition: all 0.2s;
         }
-        
-        .sub-tab-btn:hover { background: #e2e8f0; }
+        .sub-tab-btn.active { background: var(--accent); color: white; border-color: var(--accent); font-weight: 600; }
 
-        .sub-tab-btn.active {
-            background: var(--accent);
-            color: white;
-            border-color: var(--accent);
-            font-weight: 600;
-        }
+        /* 메인 콘텐츠 */
+        main { max-width: 1200px; margin: 2rem auto; padding: 0 1rem; min-height: 50vh; }
 
-        /* === 5. 메인 콘텐츠 영역 === */
-        main {
-            max-width: 1200px;
-            margin: 2rem auto;
-            padding: 0 1rem;
-            min-height: 50vh;
-        }
-
-        /* 가이드 박스 (팁) - 깔끔한 블루 박스 */
+        /* 가이드 박스 */
         .guide-box {
-            background: #eff6ff; /* 연한 파란색 배경 */
-            border: 1px solid #bfdbfe;
-            border-radius: 12px;
-            padding: 1.5rem;
-            margin-bottom: 2rem;
-            display: none;
+            background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px;
+            padding: 1.5rem; margin-bottom: 2rem; display: none;
             animation: fadeIn 0.5s ease;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.02);
         }
         .guide-box h3 { color: #1d4ed8; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; font-size: 1.2rem; }
         .guide-content strong { color: #1e3a8a; display: block; margin-top: 1rem; margin-bottom: 0.4rem; font-weight: 700; }
         .guide-content ul { padding-left: 1.2rem; color: #475569; }
-        .guide-content li { margin-bottom: 0.3rem; font-size: 0.95rem; }
 
-        /* 그리드 레이아웃 */
+        /* 그리드 */
         .grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
-            gap: 1.5rem;
-            animation: slideUp 0.4s ease-out;
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+            gap: 1.5rem; animation: slideUp 0.4s ease-out;
         }
 
-        /* === 6. 카드 디자인 (화이트) === */
+        /* 카드 디자인 */
         .card {
-            background: var(--bg-card);
-            border: 1px solid var(--border);
-            border-radius: 16px;
-            padding: 1.5rem;
-            display: flex;
-            flex-direction: column;
-            transition: transform 0.2s, box-shadow 0.2s;
-            position: relative;
+            background: var(--bg-card); border: 1px solid var(--border); border-radius: 16px;
+            padding: 1.5rem; display: flex; flex-direction: column;
+            transition: transform 0.2s, box-shadow 0.2s; position: relative;
             box-shadow: 0 1px 3px rgba(0,0,0,0.05);
         }
-
         .card:hover {
-            transform: translateY(-5px);
-            border-color: var(--primary);
+            transform: translateY(-5px); border-color: var(--primary);
             box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.1);
         }
 
-        /* 카드 상단 */
-        .card-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            margin-bottom: 1rem;
-        }
+        .card-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem; }
+        .service-name { font-size: 1.25rem; font-weight: 700; color: #1e293b; }
 
-        .service-name {
-            font-size: 1.25rem;
-            font-weight: 700;
-            color: #1e293b;
-        }
-
-        /* 뱃지 디자인 (파스텔 톤으로 변경) */
-        .badge {
-            font-size: 0.75rem;
-            padding: 0.25rem 0.6rem;
-            border-radius: 6px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-        }
-        /* 가독성을 위해 배경은 연하게, 글자는 진하게 */
+        .badge { font-size: 0.75rem; padding: 0.25rem 0.6rem; border-radius: 6px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
         .badge.Paid { background: #ffedd5; color: #c2410c; border: 1px solid #fed7aa; }
         .badge.Freemium { background: #dbeafe; color: #1d4ed8; border: 1px solid #bfdbfe; }
         .badge.Free { background: #d1fae5; color: #047857; border: 1px solid #a7f3d0; }
         .badge.Beta { background: #f3e8ff; color: #7e22ce; border: 1px solid #d8b4fe; }
 
-        /* 설명글 */
-        .desc {
-            font-size: 0.95rem;
-            color: #475569;
-            margin-bottom: 1.2rem;
-            line-height: 1.5;
-            min-height: 3rem; 
+        .desc { font-size: 0.95rem; color: #475569; margin-bottom: 1.2rem; line-height: 1.5; font-weight: 500;}
+
+        /* 상세 정보 섹션 */
+        .info-section {
+            background: #f8fafc; border-radius: 8px; padding: 1rem; margin-bottom: 1rem; border: 1px solid #f1f5f9;
+        }
+        .info-row { margin-bottom: 0.8rem; font-size: 0.9rem; }
+        .info-row:last-child { margin-bottom: 0; }
+        .info-label { display: block; font-weight: 700; margin-bottom: 0.3rem; }
+        .label-recommend { color: var(--accent); }
+        .label-prompt { color: var(--primary); }
+        .info-text { color: #334155; line-height: 1.4; }
+        .code-box {
+            background: #1e293b; color: #e2e8f0; padding: 0.5rem 0.8rem;
+            border-radius: 6px; font-family: monospace; font-size: 0.85rem;
+            display: block; margin-top: 0.3rem; white-space: pre-wrap;
         }
 
-        /* 장점/단점 섹션 */
-        .pros-cons {
-            margin-top: auto;
-            border-top: 1px solid #f1f5f9;
-            padding-top: 1rem;
-        }
+        /* 장단점 */
+        .pros-cons { margin-top: auto; border-top: 1px solid #f1f5f9; padding-top: 1rem; }
         .pros-cons h4 { font-size: 0.85rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 5px; font-weight: 700; }
-        
         .pros-title { color: var(--success); }
         .cons-title { color: var(--danger); margin-top: 0.8rem; }
-
         .pros-cons ul { list-style: none; padding: 0; }
-        .pros-cons li { 
-            font-size: 0.85rem; 
-            color: #64748b; 
-            padding-left: 0.8rem; 
-            position: relative; 
-            margin-bottom: 0.2rem; 
-        }
-        .pros-cons li::before {
-            content: "•";
-            position: absolute;
-            left: 0;
-            color: #cbd5e1;
-        }
+        .pros-cons li { font-size: 0.85rem; color: #64748b; padding-left: 0.8rem; position: relative; margin-bottom: 0.2rem; }
+        .pros-cons li::before { content: "•"; position: absolute; left: 0; color: #cbd5e1; }
 
-        /* 애니메이션 */
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
-
-        /* 모바일 대응 */
         @media (max-width: 768px) {
             header h1 { font-size: 1.8rem; }
-            .tabs { gap: 0.3rem; justify-content: flex-start; overflow-x: auto; white-space: nowrap; padding-bottom: 5px; }
-            .tabs::-webkit-scrollbar { display: none; } 
+            .tabs { justify-content: flex-start; overflow-x: auto; white-space: nowrap; padding-bottom: 5px; }
         }
     </style>
 </head>
@@ -271,17 +187,15 @@
 
 <header>
     <h1>2026 AI 서비스 기능별 대백과</h1>
-    <p>팀 프로젝트를 위한 AI 서비스 완벽 정리 & 비교 분석</p>
+    <p>팀 프로젝트를 위한 완벽 분석 (기능별 / 요금제 / 프롬프트)</p>
 </header>
 
 <div class="tabs-container">
-    <div class="tabs" id="mainTabs">
-        </div>
+    <div class="tabs" id="mainTabs"></div>
 </div>
 
 <div class="sub-tabs-wrapper" id="subTabsWrapper">
-    <div class="sub-tabs" id="subTabs">
-        </div>
+    <div class="sub-tabs" id="subTabs"></div>
 </div>
 
 <main>
@@ -298,121 +212,372 @@
             <ul>
                 <li>Handheld shot: 다큐 느낌 / Drone shot: 항공 촬영 / Orbit around: 회전 촬영</li>
             </ul>
-            <strong>C. 꿀팁 (Img2Vid)</strong>
-            <ul>
-                <li>텍스트로만 만들지 말고 Midjourney로 '시작 이미지'를 먼저 만드세요.</li>
-                <li>Start & End Frame을 모두 넣으면(Kling, Veo) 결과물이 훨씬 안정적입니다.</li>
-            </ul>
         </div>
     </div>
 
-    <div id="contentGrid" class="grid">
-        </div>
+    <div id="contentGrid" class="grid"></div>
 </main>
 
 <script>
-    // === 1. 데이터 베이스 (모든 서비스 정보 - 데이터 동일) ===
+    // ===============================================
+    // 📊 데이터베이스 (엑셀 파일 4개 내용 통합 완료)
+    // ===============================================
     const db = {
+        // 1. 동영상 생성 (Visual AI)
         "video_gen": [
-            {name: "Sora 2 (OpenAI)", tag: "Paid", desc: "현존 최강의 퀄리티. 영화급 영상 생성 가능.", pros: ["최대 1분 생성", "물리 법칙 이해도 높음"], cons: ["일반인 접근 제한됨", "비쌈"]},
-            {name: "Kling AI", tag: "Freemium", desc: "가성비 최고의 영상 생성 AI. 중국 모델.", pros: ["무료 크레딧 제공", "자연스러운 움직임"], cons: ["서버 대기 시간 김"]},
-            {name: "Veo 2 (Google)", tag: "Paid", desc: "구글의 영상 생성 모델. 1080p 해상도.", pros: ["유튜브 쇼츠 최적화", "빠른 속도"], cons: ["아직 일부 사용자만 가능"]},
-            {name: "Runway Gen-3", tag: "Paid", desc: "영상 편집/생성 올인원 툴. 브러쉬 모션 기능.", pros: ["세밀한 컨트롤", "영상 스타일 변환"], cons: ["크레딧 소모 빠름"]},
-            {name: "Luma Dream Machine", tag: "Freemium", desc: "누구나 쉽게 쓰는 고성능 영상 AI.", pros: ["무료 체험 가능", "웹 구동 빠름"], cons: ["일부 왜곡 발생"]}
+            {
+                name: "Sora 2 (OpenAI)", tag: "Paid", 
+                desc: "시네마틱 표준. 영화급 화질과 롱테이크 영상의 일관성 유지 독보적.",
+                use: "영화 예고편, 광고, 물리 법칙이 중요한 고화질 영상",
+                prompt: "[Action] 물이 컵에서 쏟아지는 각도와 반사광을 묘사.",
+                pros: ["최대 1분 생성", "물리 법칙 이해도 최상", "일관성 유지"], 
+                cons: ["일반인 접근 제한", "매우 비쌈"]
+            },
+            {
+                name: "Kling AI", tag: "Freemium", 
+                desc: "물리 법칙의 대가. 액체 흐름, 근육 움직임 등 복잡한 물리 구현.",
+                use: "인물 움직임이 많은 틱톡/쇼츠 영상, 가성비 작업",
+                prompt: "Start Frame과 End Frame을 모두 지정하여 중간 과정을 생성.",
+                pros: ["매일 무료 크레딧 제공", "인물/액체 움직임 자연스러움"], 
+                cons: ["서버 대기 시간 김", "사람 몰리면 느림"]
+            },
+            {
+                name: "Veo 2 (Google)", tag: "Paid", 
+                desc: "사운드 통합. 영상과 배경음악(OST)을 동시에 생성하는 멀티모달.",
+                use: "유튜브 쇼츠(배경음악 포함), 빠른 프로토타이핑",
+                prompt: "Cinematic lighting, 4k, sound of rain included.",
+                pros: ["영상+오디오 동시 생성", "유튜브 친화적"], 
+                cons: ["아직 초대권 필요", "제한적 공개"]
+            },
+            {
+                name: "Runway Gen-3", tag: "Paid", 
+                desc: "모션 캡처 'Act One'. 실제 표정/동작을 캐릭터에 이식.",
+                use: "캐릭터 연기(표정)가 중요한 애니메이션, 부분 수정(Inpainting)",
+                prompt: "Motion Brush를 사용하여 구름만 흐르게 설정.",
+                pros: ["세밀한 컨트롤(브러쉬)", "표정 연기 이식(Act One)"], 
+                cons: ["크레딧 소모 빠름", "고해상도 유료"]
+            },
+            {
+                name: "Luma Dream Machine", tag: "Freemium", 
+                desc: "초고속 생성. 텍스트 입력 후 수 초 내 결과물 도출.",
+                use: "밈(Meme) 영상, 빠른 아이디어 확인",
+                prompt: "복잡한 묘사보다 직관적인 키워드 위주 입력.",
+                pros: ["속도 매우 빠름", "키프레임 제어", "무료 체험"], 
+                cons: ["왜곡(Morphing) 발생 가능", "디테일 부족"]
+            }
         ],
+        
+        // 2. 이미지 편집
         "image_edit": [
-            {name: "Photoshop (Firefly)", tag: "Paid", desc: "생성형 채우기 기능이 탑재된 포토샵.", pros: ["전문가 표준 툴", "레이어 편집 가능"], cons: ["월 구독료 비쌈"]},
-            {name: "Canva (Magic Edit)", tag: "Freemium", desc: "디자인 툴 내에서 부분 수정/지우기 가능.", pros: ["사용이 매우 쉬움", "템플릿 연동"], cons: ["정교한 합성은 부족"]}
+            {
+                name: "Photoshop (Firefly)", tag: "Paid", 
+                desc: "업계 표준. '생성형 채우기'로 레이어 기반 편집 최강.",
+                use: "배경 확장, 불필요한 행인 삭제, 합성",
+                prompt: "선택 영역 지정 후 'remove people' 또는 'add vintage car'.",
+                pros: ["가장 정교한 수정", "저작권 안전(Firefly)"], 
+                cons: ["월 구독료(Adobe) 비쌈", "무거운 프로그램"]
+            },
+            {
+                name: "Magnific AI", tag: "Paid", 
+                desc: "디테일 복원. 단순 확장이 아니라 모공/질감을 새로 그려 넣음.",
+                use: "저화질 사진 업스케일링, 흐릿한 이미지 복구",
+                prompt: "Creativity 수치를 조절하여 디테일 추가 정도 설정.",
+                pros: ["초고해상도 변환(4K+)", "질감 재창조"], 
+                cons: ["매우 비쌈", "원본이 변형될 수 있음"]
+            },
+            {
+                name: "Krea AI", tag: "Freemium", 
+                desc: "인터랙티브 편집. 마우스 움직임에 따라 실시간으로 이미지 변형.",
+                use: "실시간 아이디어 스케치, 빠른 수정",
+                prompt: "캔버스에 도형을 그리고 텍스트로 'Apple' 입력.",
+                pros: ["실시간 렌더링", "직관적인 UI"], 
+                cons: ["정교함은 포토샵보다 떨어짐"]
+            }
         ],
+
+        // 3. 이미지 생성
         "image_gen": [
-            {name: "Midjourney v6", tag: "Paid", desc: "예술적 화풍과 퀄리티의 끝판왕.", pros: ["압도적 디테일", "다양한 스타일"], cons: ["디스코드 사용 불편"]},
-            {name: "Nano Banana", tag: "Paid", desc: "텍스트 렌더링과 빠른 속도에 특화.", pros: ["글자 정확히 씀", "빠름"], cons: ["인지도 낮음"]},
-            {name: "Ideogram", tag: "Freemium", desc: "타이포그래피(글자)가 들어간 이미지 생성 최강.", pros: ["포스터/로고 제작 탁월", "무료 사용 가능"], cons: ["인물 실사는 약함"]}
+            {
+                name: "Midjourney v6", tag: "Paid", 
+                desc: "예술적 화풍. 조명, 질감, 구도 등 미적 퀄리티 독보적 1위.",
+                use: "고퀄리티 포스터, 예술 작품, 로고 영감",
+                prompt: "--ar 16:9 --stylize 250 --v 6.0",
+                pros: ["압도적 미적 감각", "다양한 파라미터"], 
+                cons: ["디스코드 사용 불편", "월 구독 필수"]
+            },
+            {
+                name: "Ideogram", tag: "Freemium", 
+                desc: "타이포그래피 특화. 이미지 내 텍스트(철자)를 정확히 구현.",
+                use: "글자가 들어간 티셔츠, 로고, 포스터 디자인",
+                prompt: "\"Neon Sign\"이라고 적힌 간판을 그려줘.",
+                pros: ["텍스트 렌더링 최강", "무료 사용 가능"], 
+                cons: ["인물 실사는 미드저니보다 약함"]
+            },
+            {
+                name: "Flux.1", tag: "Free", 
+                desc: "오픈소스 최강자. 미드저니급 퀄리티를 로컬에서 구동.",
+                use: "검열 없는 이미지 생성, 로컬 PC 활용",
+                prompt: "Hyper-realistic portrait, 8k, detailed texture.",
+                pros: ["무료(오픈소스)", "높은 자유도"], 
+                cons: ["고사양 PC(GPU) 필요", "설치 복잡"]
+            }
         ],
+
+        // 4. 글쓰기·정리
         "writing": [
-            {name: "ChatGPT (4o)", tag: "Freemium", desc: "가장 범용적인 글쓰기 및 정리 도구.", pros: ["논리적 구성", "다국어 지원"], cons: ["최신 정보 할루시네이션"]},
-            {name: "Claude 3.5 Sonnet", tag: "Paid", desc: "사람처럼 자연스러운 문체와 뉘앙스 파악.", pros: ["한국어 작문 우수", "긴 글 요약 탁월"], cons: ["무료 사용량 적음"]},
-            {name: "Notion AI", tag: "Paid", desc: "노션 문서 내에서 바로 글을 다듬고 요약.", pros: ["문서 작업 효율 극대화", "번역/요약"], cons: ["별도 요금제 필요"]}
+            {
+                name: "ChatGPT (4o)", tag: "Freemium", 
+                desc: "범용 LLM 파트너. 코딩, 이미지, 분석을 한 채팅방에서 처리.",
+                use: "아이디어 발상, 초안 작성, 회의록 요약",
+                prompt: "[페르소나] 10년차 에디터로서, 이 회의록을 CEO 보고용으로 요약해줘.",
+                pros: ["가장 똑똑한 두뇌", "GPTs 생태계", "음성 모드"], 
+                cons: ["최신 정보 반영 느림", "할루시네이션"]
+            },
+            {
+                name: "Claude 3.5 Sonnet", tag: "Paid", 
+                desc: "장문 특화. 가장 자연스러운 한국어 작문과 긴 문맥 이해.",
+                use: "보고서 작성, 논문 분석, 문학적 글쓰기",
+                prompt: "이 논문의 논리적 허점을 찾고 서론-본론-결론으로 요약해줘.",
+                pros: ["한국어 1티어", "긴 글(Context) 처리", "코딩 우수"], 
+                cons: ["무료 메시지 횟수 적음", "검색 기능 약함"]
+            },
+            {
+                name: "Gemini", tag: "Freemium", 
+                desc: "구글 연동. 유튜브 영상 요약 및 구글 드라이브 문서 참조.",
+                use: "유튜브 학습, 구글 워크스페이스 업무",
+                prompt: "이 유튜브 영상 링크 내용을 3줄로 요약해줘.",
+                pros: ["영상 시청 불필요(요약)", "구글 앱 연동"], 
+                cons: ["답변이 지나치게 윤리적일 때가 있음"]
+            }
         ],
+
+        // 5. 바이브 코딩 (개발)
         "coding": [
-            {name: "Cursor", tag: "Freemium", desc: "VS Code 기반 AI 에디터. 개발자의 필수품.", pros: ["코드 자동 수정", "전체 프로젝트 이해"], cons: ["유료 구독 권장"]},
-            {name: "Replit", tag: "Freemium", desc: "설치 없이 브라우저에서 코딩부터 배포까지.", pros: ["협업 기능", "즉시 실행"], cons: ["대형 프로젝트엔 무거움"]},
-            {name: "v0 (Vercel)", tag: "Freemium", desc: "텍스트로 UI(React) 코드를 생성.", pros: ["프론트엔드 작업 단축", "복사 붙여넣기"], cons: ["백엔드 로직 없음"]},
-            {name: "Bolt.new", tag: "Free", desc: "웹사이트 전체를 한 번에 생성해주는 툴.", pros: ["풀스택 프로젝트 생성", "빠른 속도"], cons: ["세부 수정 필요"]}
+            {
+                name: "Cursor", tag: "Freemium", 
+                desc: "AI 네이티브 에디터. 탭(Tab)만 누르면 코드 완성.",
+                use: "실제 개발, 코드 리팩토링, 에러 수정",
+                prompt: "Ctrl+K 누르고 '이 함수를 더 효율적으로 짜줘' 입력.",
+                pros: ["코드 자동 완성", "전체 프로젝트 이해"], 
+                cons: ["유료 구독 권장(월 $20)"]
+            },
+            {
+                name: "Replit", tag: "Freemium", 
+                desc: "브라우저 코딩. 설치 없이 아이디어 빌딩부터 배포까지.",
+                use: "간단한 웹사이트 제작, 협업 코딩, 토이 프로젝트",
+                prompt: "자연어로 '할 일 목록 앱 만들어줘' 입력.",
+                pros: ["설치 불필요", "즉시 배포 가능"], 
+                cons: ["복잡한 대형 프로젝트엔 무거움"]
+            },
+            {
+                name: "v0 (Vercel)", tag: "Freemium", 
+                desc: "UI 생성기. 텍스트로 React/Tailwind 코드를 즉시 생성.",
+                use: "프론트엔드 UI 프로토타이핑, 디자인 시안 코드화",
+                prompt: "대시보드 UI를 다크 모드로 만들어줘.",
+                pros: ["복사 붙여넣기 가능", "프론트엔드 최적"], 
+                cons: ["백엔드 로직은 없음"]
+            }
         ],
+
+        // 6. 회의·기록
         "meeting": [
-            {name: "Otter.ai", tag: "Freemium", desc: "영어 회의 녹음 및 실시간 스크립트 작성.", pros: ["화자 분리 정확", "줌/미트 연동"], cons: ["한국어 지원 미흡"]},
-            {name: "Lilys (릴리스)", tag: "Freemium", desc: "유튜브/녹음 파일을 요약하고 블로그 글로 변환.", pros: ["한국어 최적화", "요약 성능 우수"], cons: ["긴 영상 처리 시간 소요"]}
+            {
+                name: "Lilys (릴리스)", tag: "Freemium", 
+                desc: "영상 요약. 유튜브/녹음 파일을 블로그 글이나 요약문으로 변환.",
+                use: "강의 노트 정리, 회의록 작성, 팟캐스트 요약",
+                prompt: "유튜브 링크 붙여넣고 '블로그 글 스타일' 선택.",
+                pros: ["한국어 최적화", "요약 퀄리티 높음"], 
+                cons: ["긴 영상 처리 시간 소요"]
+            },
+            {
+                name: "Otter.ai", tag: "Freemium", 
+                desc: "실시간 받아쓰기. 영어 회의 녹음 및 화자 분리.",
+                use: "글로벌 미팅, 영어 강의 녹취",
+                prompt: "Zoom/Google Meet 연동하여 자동 기록.",
+                pros: ["화자 분리 정확", "실시간 스크립트"], 
+                cons: ["한국어 지원 미흡"]
+            }
         ],
+
+        // 7. 영상 생성·편집 (편집 툴)
         "video_edit": [
-            {name: "Vrew", tag: "Freemium", desc: "대본만 쓰면 영상이 만들어지는 편집 툴.", pros: ["자막 자동 생성", "한국어 특화"], cons: ["디자인 템플릿 한계"]},
-            {name: "CapCut (AI)", tag: "Free", desc: "숏폼 편집의 제왕. AI 효과 다수 탑재.", pros: ["무료 기능 강력", "트렌디한 효과"], cons: ["PC버전 일부 유료"]}
+            {
+                name: "Vrew", tag: "Freemium", 
+                desc: "텍스트 기반 편집. 워드 치듯이 영상을 편집하는 툴.",
+                use: "유튜브 자막 작업, 컷 편집, AI 목소리 삽입",
+                prompt: "대본을 입력하면 AI가 이미지와 목소리를 맞춰줌.",
+                pros: ["자막 자동 생성", "한국어 특화", "무료 기능 많음"], 
+                cons: ["디자인 템플릿의 한계"]
+            },
+            {
+                name: "CapCut (AI)", tag: "Free", 
+                desc: "숏폼 제왕. 트렌디한 AI 효과와 템플릿 다수.",
+                use: "틱톡/릴스/쇼츠 편집, 자동 캡션",
+                prompt: "AutoCaption 기능으로 자막 자동 생성.",
+                pros: ["모바일/PC 연동", "최신 유행 효과"], 
+                cons: ["PC 버전 일부 기능 유료"]
+            }
         ],
+
+        // 8. 만화·스토리
         "manga": [
-            {name: "Story Tribe", tag: "Freemium", desc: "스토리보드와 콘티를 쉽게 짜주는 툴.", pros: ["캐릭터 일관성", "기획 단계 유용"], cons: ["무료 제한"]},
-            {name: "Anifusion", tag: "Beta", desc: "AI로 만화/애니메이션 스타일 이미지 생성.", pros: ["특정 화풍 유지", "스토리텔링"], cons: ["초기 단계"]}
+            {
+                name: "Story Tribe", tag: "Freemium", 
+                desc: "콘티/스토리보드. 캐릭터 일관성을 유지하며 컷 생성.",
+                use: "광고 콘티, 웹툰 초안, 스토리 기획",
+                prompt: "캐릭터 설정을 저장하고 '학교에 간 철수' 생성.",
+                pros: ["캐릭터 일관성 유지", "기획 단계 유용"], 
+                cons: ["무료 버전 제한"]
+            }
         ],
+
+        // 9. 음악 생성
         "music": [
-            {name: "Suno AI", tag: "Freemium", desc: "가사만 입력하면 노래 작곡/보컬 생성.", pros: ["한국어 발음 우수", "높은 음악성"], cons: ["저작권 주의"]},
-            {name: "Udio", tag: "Freemium", desc: "음질이 뛰어난 음악 생성 AI.", pros: ["편집 기능 강력", "다양한 장르"], cons: ["생성 속도 느림"]}
+            {
+                name: "Suno AI", tag: "Freemium", 
+                desc: "작곡/보컬 생성. 가사만 입력하면 노래가 나옴.",
+                use: "영상 배경음악, 로고송, 개인 소장용 노래",
+                prompt: "K-pop style, upbeat, female vocal.",
+                pros: ["한국어 발음 우수", "높은 음악성"], 
+                cons: ["무료 버전 저작권 소유 불가"]
+            },
+            {
+                name: "Udio", tag: "Freemium", 
+                desc: "고음질 음악. 편집 기능이 강력한 경쟁자.",
+                use: "고품질 인스트루멘탈, 특정 장르 음악",
+                prompt: "Intro, Verse, Chorus 섹션별로 생성 가능.",
+                pros: ["음질 뛰어남", "세밀한 편집"], 
+                cons: ["생성 속도 다소 느림"]
+            }
         ],
+
+        // 10. 자동화·에이전트
         "automation": [
-            {name: "Zapier", tag: "Freemium", desc: "다양한 앱을 연결하여 업무 자동화.", pros: ["연동 앱 최다", "노코드"], cons: ["복잡한 로직은 유료"]},
-            {name: "Make", tag: "Freemium", desc: "시각적으로 흐름을 보며 만드는 자동화 툴.", pros: ["복잡한 시나리오 가능", "가성비 좋음"], cons: ["학습 곡선 있음"]}
+            {
+                name: "Zapier", tag: "Freemium", 
+                desc: "앱 연동 자동화. 'If This Then That' 논리로 연결.",
+                use: "지메일 오면 슬랙 알림, 폼 작성 시 시트 저장",
+                prompt: "노코드(No-code)로 드래그 앤 드롭 설정.",
+                pros: ["연동 앱 6000개+", "가장 대중적"], 
+                cons: ["복잡한 로직은 비쌈"]
+            },
+            {
+                name: "Dify", tag: "OpenSource", 
+                desc: "AI 에이전트 빌더. RAG 및 챗봇 워크플로우 제작.",
+                use: "사내 지식 챗봇, 고객 응대 AI 만들기",
+                prompt: "지식베이스(PDF)를 업로드하고 챗봇 생성.",
+                pros: ["RAG 구현 용이", "오픈소스"], 
+                cons: ["초기 세팅 학습 필요"]
+            }
         ],
+
+        // 11. 시각화 / PPT
         "ppt": [
-            {name: "Gamma", tag: "Freemium", desc: "텍스트 입력 시 PPT 디자인 자동 생성.", pros: ["속도 매우 빠름", "웹 수정 용이"], cons: ["레이아웃 세밀 수정 불편"]},
-            {name: "Napkin", tag: "Paid", desc: "텍스트를 심플한 다이어그램으로 변환.", pros: ["시각화 퀄리티 높음", "직관적"], cons: ["유료 전환됨"]},
-            {name: "Mapify", tag: "Freemium", desc: "자료를 마인드맵으로 구조화.", pros: ["PDF/영상 요약", "구조 파악 용이"], cons: ["PPT 형태 아님"]}
+            {
+                name: "Gamma", tag: "Freemium", 
+                desc: "PPT 생성 혁명. 텍스트만 넣으면 디자인된 슬라이드 완성.",
+                use: "급한 제안서 초안, 발표 자료 구조 잡기",
+                prompt: "개조식 목차를 입력하면 더 깔끔하게 나옴.",
+                pros: ["속도 매우 빠름", "웹 기반 수정"], 
+                cons: ["세밀한 레이아웃 수정 불편"]
+            },
+            {
+                name: "Napkin", tag: "Paid", 
+                desc: "도식화 툴. 텍스트를 심플한 다이어그램으로 변환.",
+                use: "PPT에 들어갈 설명 그림, 복잡한 개념 시각화",
+                prompt: "문단을 복사해 넣으면 알아서 그림으로 변환.",
+                pros: ["직관적 디자인", "PNG 내보내기"], 
+                cons: ["유료 전환됨"]
+            }
         ],
+
+        // 12. 리서치
         "research": [
-            {name: "Perplexity", tag: "Freemium", desc: "출처를 제공하는 AI 검색 엔진.", pros: ["팩트 체크 용이", "할루시네이션 적음"], cons: ["창작 능력은 낮음"]},
-            {name: "Liner", tag: "Freemium", desc: "형광펜 하이라이트 및 정보 수집.", pros: ["출처 신뢰도 필터", "학생 추천"], cons: ["검색보단 수집용"]},
-            {name: "Genspark", tag: "Beta", desc: "여러 페이지를 비교 분석하는 리서치 에이전트.", pros: ["비교 분석 탁월", "여행/제품 조사"], cons: ["베타 서비스"]}
+            {
+                name: "Perplexity", tag: "Freemium", 
+                desc: "AI 검색 엔진. 실시간 웹 검색 및 출처 제공.",
+                use: "팩트 체크, 시장 조사, 최신 뉴스 확인",
+                prompt: "\"2025년 AI 트렌드 (출처 포함)\" 검색.",
+                pros: ["할루시네이션 최소화", "정확한 출처"], 
+                cons: ["심층 분석보다는 팩트 나열"]
+            },
+            {
+                name: "Genspark", tag: "Beta", 
+                desc: "스파크페이지. 검색 결과를 하나의 요약 페이지로 생성.",
+                use: "여행 계획(표), 제품 비교(A vs B)",
+                prompt: "도쿄 3박 4일 여행 코스 짜줘.",
+                pros: ["비교 분석 탁월", "시각적 요약"], 
+                cons: ["베타라 가끔 불안정"]
+            }
         ],
+
+        // 13. 웹 / UI / UX
         "uiux": [
-            {name: "Figma (+AI)", tag: "Freemium", desc: "디자이너 협업 표준 툴 + AI.", pros: ["실무 표준", "플러그인 다양"], cons: ["진입 장벽 높음"]},
-            {name: "Uizard", tag: "Freemium", desc: "손그림을 앱 디자인으로 변환.", pros: ["기획자용", "빠른 시안"], cons: ["개발 연동 약함"]},
-            {name: "Galileo", tag: "Paid", desc: "텍스트 to 모바일 UI 생성.", pros: ["고퀄리티 시안", "영감 얻기 좋음"], cons: ["수정 어려움"]}
+            {
+                name: "Figma (+AI)", tag: "Freemium", 
+                desc: "디자인 표준. AI로 레이아웃 자동화 및 더미 데이터 채우기.",
+                use: "최종 UI 디자인, 개발자 협업",
+                prompt: "Make auto layout for these buttons.",
+                pros: ["실무 표준", "플러그인 생태계"], 
+                cons: ["배우는 데 시간 걸림"]
+            },
+            {
+                name: "Uizard", tag: "Freemium", 
+                desc: "스케치 변환. 손그림을 올리면 앱 디자인으로 바뀜.",
+                use: "기획자 와이어프레임, 빠른 시안 공유",
+                prompt: "손으로 그린 스케치 사진 업로드.",
+                pros: ["기획자에게 최적", "사용 쉬움"], 
+                cons: ["복잡한 기능 구현 불가"]
+            },
+            {
+                name: "Galileo", tag: "Paid", 
+                desc: "Text to UI. 텍스트 설명으로 모바일 UI 세트 생성.",
+                use: "디자인 레퍼런스 수집, 영감 얻기",
+                prompt: "Settings page with dark mode.",
+                pros: ["고퀄리티 시안", "피그마 연동"], 
+                cons: ["세밀한 수정 어려움"]
+            }
         ],
+
+        // 14. 기타 (Sub-Tabs)
         "etc": {
             "trans": [
-                {name: "DeepL", tag: "Freemium", desc: "가장 자연스러운 AI 번역기.", pros: ["뉘앙스 파악", "파일 번역"], cons: ["무료 글자 수 제한"]},
-                {name: "Felo", tag: "Free", desc: "다국어 검색 및 실시간 번역.", pros: ["일본어/영어 자료 찾기", "무료"], cons: ["인지도 낮음"]}
+                {name: "DeepL", tag: "Freemium", desc: "자연스러운 번역. 뉘앙스 파악 1등.", use: "이메일 번역, 논문 번역", prompt: "파일(.docx) 통째로 업로드.", pros: ["뉘앙스 우수", "파일 번역"], cons: ["무료 글자수 제한"]},
+                {name: "Felo", tag: "Free", desc: "실시간 다국어 검색 번역.", use: "일본어/영어 자료 리서치", prompt: "일본 현지 반응 찾아줘.", pros: ["다국어 검색", "무료"], cons: ["인지도 낮음"]}
             ],
             "util": [
-                {name: "Notion", tag: "Freemium", desc: "올인원 워크스페이스.", pros: ["정리 끝판왕", "데이터베이스"], cons: ["초기 세팅 필요"]}
+                {name: "Firecrawl", tag: "Freemium", desc: "웹 크롤링. 웹사이트를 LLM용 마크다운으로 변환.", use: "데이터 수집, RAG 구축", prompt: "URL 입력 후 스크래핑.", pros: ["LLM 학습용 데이터 확보"], cons: ["개발 지식 필요"]}
             ],
             "tts": [
-                {name: "ElevenLabs", tag: "Freemium", desc: "가장 자연스러운 AI 음성 합성.", pros: ["감정 표현", "내 목소리 복제"], cons: ["한국어 억양 약간 어색"]}
+                {name: "ElevenLabs", tag: "Freemium", desc: "감정 표현 TTS. 가장 사람 같은 목소리.", use: "내레이션, 오디오북", prompt: "Emotion 슬라이더 조절.", pros: ["리얼한 감정", "내 목소리 복제"], cons: ["한국어 억양 가끔 어색"]}
             ],
             "avatar": [
-                {name: "HeyGen", tag: "Paid", desc: "사진 1장으로 말하는 영상 생성.", pros: ["입모양 싱크 완벽", "다국어"], cons: ["비쌈"]}
+                {name: "HeyGen", tag: "Paid", desc: "AI 아바타 영상. 사진 1장으로 말하는 영상 생성.", use: "교육 영상, 홍보 영상", prompt: "스크립트 입력 및 아바타 선택.", pros: ["입모양 싱크 완벽"], cons: ["비쌈"]}
             ],
             "auto": [
-                {name: "Bardeen", tag: "Freemium", desc: "브라우저 내 반복 작업 자동화.", pros: ["데이터 스크래핑", "크롬 확장"], cons: ["설정 복잡"]}
+                {name: "Bardeen", tag: "Freemium", desc: "브라우저 자동화. 크롬 확장프로그램.", use: "링크드인 프로필 긁어오기", prompt: "Scrape this page.", pros: ["브라우저 내 동작"], cons: ["설정 복잡"]}
             ],
             "local": [
-                {name: "Ollama", tag: "Free", desc: "내 컴퓨터에서 돌리는 로컬 LLM.", pros: ["보안 완벽", "무료"], cons: ["고사양 PC 필요"]},
-                {name: "LM Studio", tag: "Free", desc: "로컬 AI 모델을 쉽게 다운/실행.", pros: ["UI 편리", "다양한 모델"], cons: ["설치 필요"]}
+                {name: "Ollama", tag: "Free", desc: "로컬 LLM 구동기. 내 PC에서 AI 실행.", use: "보안이 중요한 사내 업무", prompt: "ollama run llama3", pros: ["보안 완벽", "무료"], cons: ["고사양 PC 필요"]},
+                {name: "LM Studio", tag: "Free", desc: "로컬 모델 다운로드/실행 UI.", use: "다양한 모델 테스트", prompt: "검색 후 Download 버튼 클릭.", pros: ["편리한 UI"], cons: ["설치 필요"]}
             ],
-            "acad": [
-                {name: "Consensus", tag: "Freemium", desc: "논문 기반 답변 검색.", pros: ["학술적 근거", "요약 우수"], cons: ["일반 질문엔 부적합"]},
-                {name: "ScholarAI", tag: "Freemium", desc: "실제 논문 데이터 분석 및 검색.", pros: ["할루시네이션 방지", "연구용"], cons: ["전문적임"]}
+            "acad": [ // 연구/논문
+                {name: "Consensus", tag: "Freemium", desc: "과학적 근거 검색. 논문 기반 답변.", use: "리포트 근거 찾기", prompt: "질문 뒤에 'cite papers' 입력.", pros: ["할루시네이션 방지"], cons: ["일반 질문 부적합"]},
+                {name: "ScholarAI", tag: "Freemium", desc: "논문 데이터 분석.", use: "논문 도표 해석", prompt: "PDF 업로드 후 분석.", pros: ["전문적 분석"], cons: ["어려움"]}
             ],
-            "char": [
-                {name: "Character.ai", tag: "Freemium", desc: "다양한 페르소나와 대화.", pros: ["재미 요소", "언어 학습"], cons: ["정보 정확성 낮음"]}
+            "char": [ // 챗봇
+                {name: "Character.ai", tag: "Freemium", desc: "페르소나 챗봇. 다양한 캐릭터와 대화.", use: "영어 회화 연습, 재미", prompt: "상황극 설정.", pros: ["몰입감 높음"], cons: ["정보 정확성 낮음"]}
             ],
-            "univ": [
-                {name: "Chegg", tag: "Paid", desc: "학습 보조 및 문제 풀이.", pros: ["전공 공부 도움", "해설"], cons: ["유료"]}
+            "univ": [ // 대학생활
+                {name: "Chegg", tag: "Paid", desc: "학습 보조. 문제 풀이 및 해설.", use: "전공 공부, 과제 도움", prompt: "문제 사진 찍어 업로드.", pros: ["상세한 해설"], cons: ["유료"]}
             ],
-            "model": [
-                {name: "Hugging Face", tag: "Free", desc: "AI 모델들의 깃허브.", pros: ["모든 모델 테스트", "데모"], cons: ["개발자 지식 필요"]}
+            "model": [ // 모델/추론
+                {name: "Hugging Face", tag: "Free", desc: "AI 모델 저장소. 모든 모델의 깃허브.", use: "최신 모델 데모 체험", prompt: "Spaces 탭에서 데모 실행.", pros: ["최신 기술 체험"], cons: ["개발자 지향"]}
             ]
         }
     };
 
-    // === 2. 카테고리 설정 ===
+    // 카테고리 정의
     const categories = [
         { id: 'video_gen', name: '동영상 생성' },
         { id: 'image_edit', name: '이미지 편집' },
@@ -449,9 +614,7 @@
     const grid = document.getElementById('contentGrid');
     const guide = document.getElementById('visualGuide');
 
-    // === 3. 초기화 및 렌더링 ===
-    
-    // 메인 탭 버튼 만들기
+    // 메인 탭 생성
     categories.forEach((cat, index) => {
         const btn = document.createElement('button');
         btn.className = `tab-btn ${index === 0 ? 'active' : ''}`;
@@ -460,7 +623,7 @@
         mainTabs.appendChild(btn);
     });
 
-    // 서브 탭 버튼 만들기
+    // 서브 탭 생성
     etcCategories.forEach((sub, index) => {
         const btn = document.createElement('button');
         btn.className = `sub-tab-btn ${index === 0 ? 'active' : ''}`;
@@ -469,28 +632,23 @@
         subTabs.appendChild(btn);
     });
 
-    // 첫 화면 로드 (동영상 생성)
+    // 초기 로드
     renderCards(db['video_gen']);
     guide.style.display = 'block';
 
-    // === 4. 이벤트 핸들러 ===
-
     function handleMainTabClick(id, btn) {
-        // 모든 탭 활성화 제거
         document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
 
-        // 가이드 박스 표시 로직 (비주얼 관련 탭만 표시)
+        // 비주얼 가이드 표시 여부
         if (['video_gen', 'image_gen', 'video_edit'].includes(id)) {
             guide.style.display = 'block';
         } else {
             guide.style.display = 'none';
         }
 
-        // 기타 탭 클릭 시 서브메뉴 열기
         if (id === 'etc') {
             subTabsWrapper.classList.add('open');
-            // 기타 탭 누르면 첫번째 서브메뉴(번역) 자동 선택
             const firstSubBtn = subTabs.children[0];
             handleSubTabClick('trans', firstSubBtn);
         } else {
@@ -500,22 +658,16 @@
     }
 
     function handleSubTabClick(id, btn) {
-        // 서브 탭 활성화 처리
         document.querySelectorAll('.sub-tab-btn').forEach(b => b.classList.remove('active'));
         btn.classList.add('active');
-        
-        // 카드 렌더링
         renderCards(db['etc'][id]);
     }
 
     function renderCards(items) {
-        grid.innerHTML = ''; // 기존 카드 비우기
-        
-        // 애니메이션 효과를 위해 잠시 투명도 조절
+        grid.innerHTML = '';
         grid.style.opacity = '0';
         setTimeout(() => {
             if (!items) return;
-
             items.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'card';
@@ -525,6 +677,18 @@
                         <span class="badge ${item.tag}">${item.tag}</span>
                     </div>
                     <div class="desc">${item.desc}</div>
+                    
+                    <div class="info-section">
+                        <div class="info-row">
+                            <span class="info-label label-recommend">✨ 추천 상황</span>
+                            <span class="info-text">${item.use}</span>
+                        </div>
+                        <div class="info-row">
+                            <span class="info-label label-prompt">💬 실전 프롬프트</span>
+                            <span class="info-text code-box">${item.prompt}</span>
+                        </div>
+                    </div>
+
                     <div class="pros-cons">
                         <h4 class="pros-title">👍 장점</h4>
                         <ul>${item.pros.map(p => `<li>${p}</li>`).join('')}</ul>
