@@ -167,13 +167,34 @@
         }
 
         /* 장단점 */
-        .pros-cons { margin-top: auto; border-top: 1px solid #f1f5f9; padding-top: 1rem; }
+        .pros-cons { margin-top: auto; border-top: 1px solid #f1f5f9; padding-top: 1rem; margin-bottom: 1rem; }
         .pros-cons h4 { font-size: 0.85rem; margin-bottom: 0.4rem; display: flex; align-items: center; gap: 5px; font-weight: 700; }
         .pros-title { color: var(--success); }
         .cons-title { color: var(--danger); margin-top: 0.8rem; }
         .pros-cons ul { list-style: none; padding: 0; }
         .pros-cons li { font-size: 0.85rem; color: #64748b; padding-left: 0.8rem; position: relative; margin-bottom: 0.2rem; }
         .pros-cons li::before { content: "•"; position: absolute; left: 0; color: #cbd5e1; }
+
+        /* [추가됨] 바로가기 버튼 스타일 */
+        .visit-btn {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: #fff;
+            color: var(--primary);
+            border: 1px solid var(--primary);
+            padding: 0.7rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 0.9rem;
+            transition: all 0.2s ease;
+        }
+        .visit-btn:hover {
+            background: var(--primary);
+            color: #ffffff;
+            box-shadow: 0 4px 6px -1px rgba(37, 99, 235, 0.3);
+        }
 
         @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
         @keyframes slideUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
@@ -186,8 +207,8 @@
 <body>
 
 <header>
-    <h1>2026 AI 서비스 기능별 대백과</h1>
-    <p>팀 프로젝트를 위한 완벽 분석 (기능별 / 요금제 / 프롬프트)</p>
+    <h1>2026 AI 서비스 대백과</h1>
+    <p>기능별 완벽 분석</p>
 </header>
 
 <div class="tabs-container">
@@ -220,13 +241,13 @@
 
 <script>
     // ===============================================
-    // 📊 데이터베이스 (엑셀 파일 4개 내용 통합 완료)
+    // 📊 데이터베이스 (URL 필드 추가됨)
     // ===============================================
     const db = {
         // 1. 동영상 생성 (Visual AI)
         "video_gen": [
             {
-                name: "Sora 2 (OpenAI)", tag: "Paid", 
+                name: "Sora 2 (OpenAI)", tag: "Paid", url: "https://openai.com/sora",
                 desc: "시네마틱 표준. 영화급 화질과 롱테이크 영상의 일관성 유지 독보적.",
                 use: "영화 예고편, 광고, 물리 법칙이 중요한 고화질 영상",
                 prompt: "[Action] 물이 컵에서 쏟아지는 각도와 반사광을 묘사.",
@@ -234,7 +255,7 @@
                 cons: ["일반인 접근 제한", "매우 비쌈"]
             },
             {
-                name: "Kling AI", tag: "Freemium", 
+                name: "Kling AI", tag: "Freemium", url: "https://klingai.com/",
                 desc: "물리 법칙의 대가. 액체 흐름, 근육 움직임 등 복잡한 물리 구현.",
                 use: "인물 움직임이 많은 틱톡/쇼츠 영상, 가성비 작업",
                 prompt: "Start Frame과 End Frame을 모두 지정하여 중간 과정을 생성.",
@@ -242,7 +263,7 @@
                 cons: ["서버 대기 시간 김", "사람 몰리면 느림"]
             },
             {
-                name: "Veo 2 (Google)", tag: "Paid", 
+                name: "Veo 2 (Google)", tag: "Paid", url: "https://deepmind.google/technologies/veo/",
                 desc: "사운드 통합. 영상과 배경음악(OST)을 동시에 생성하는 멀티모달.",
                 use: "유튜브 쇼츠(배경음악 포함), 빠른 프로토타이핑",
                 prompt: "Cinematic lighting, 4k, sound of rain included.",
@@ -250,7 +271,7 @@
                 cons: ["아직 초대권 필요", "제한적 공개"]
             },
             {
-                name: "Runway Gen-3", tag: "Paid", 
+                name: "Runway Gen-3", tag: "Paid", url: "https://runwayml.com/",
                 desc: "모션 캡처 'Act One'. 실제 표정/동작을 캐릭터에 이식.",
                 use: "캐릭터 연기(표정)가 중요한 애니메이션, 부분 수정(Inpainting)",
                 prompt: "Motion Brush를 사용하여 구름만 흐르게 설정.",
@@ -258,7 +279,7 @@
                 cons: ["크레딧 소모 빠름", "고해상도 유료"]
             },
             {
-                name: "Luma Dream Machine", tag: "Freemium", 
+                name: "Luma Dream Machine", tag: "Freemium", url: "https://lumalabs.ai/dream-machine",
                 desc: "초고속 생성. 텍스트 입력 후 수 초 내 결과물 도출.",
                 use: "밈(Meme) 영상, 빠른 아이디어 확인",
                 prompt: "복잡한 묘사보다 직관적인 키워드 위주 입력.",
@@ -270,7 +291,7 @@
         // 2. 이미지 편집
         "image_edit": [
             {
-                name: "Photoshop (Firefly)", tag: "Paid", 
+                name: "Photoshop (Firefly)", tag: "Paid", url: "https://www.adobe.com/products/photoshop/generative-fill.html",
                 desc: "업계 표준. '생성형 채우기'로 레이어 기반 편집 최강.",
                 use: "배경 확장, 불필요한 행인 삭제, 합성",
                 prompt: "선택 영역 지정 후 'remove people' 또는 'add vintage car'.",
@@ -278,7 +299,7 @@
                 cons: ["월 구독료(Adobe) 비쌈", "무거운 프로그램"]
             },
             {
-                name: "Magnific AI", tag: "Paid", 
+                name: "Magnific AI", tag: "Paid", url: "https://magnific.ai/",
                 desc: "디테일 복원. 단순 확장이 아니라 모공/질감을 새로 그려 넣음.",
                 use: "저화질 사진 업스케일링, 흐릿한 이미지 복구",
                 prompt: "Creativity 수치를 조절하여 디테일 추가 정도 설정.",
@@ -286,7 +307,7 @@
                 cons: ["매우 비쌈", "원본이 변형될 수 있음"]
             },
             {
-                name: "Krea AI", tag: "Freemium", 
+                name: "Krea AI", tag: "Freemium", url: "https://www.krea.ai/",
                 desc: "인터랙티브 편집. 마우스 움직임에 따라 실시간으로 이미지 변형.",
                 use: "실시간 아이디어 스케치, 빠른 수정",
                 prompt: "캔버스에 도형을 그리고 텍스트로 'Apple' 입력.",
@@ -298,7 +319,7 @@
         // 3. 이미지 생성
         "image_gen": [
             {
-                name: "Midjourney v6", tag: "Paid", 
+                name: "Midjourney v6", tag: "Paid", url: "https://www.midjourney.com/",
                 desc: "예술적 화풍. 조명, 질감, 구도 등 미적 퀄리티 독보적 1위.",
                 use: "고퀄리티 포스터, 예술 작품, 로고 영감",
                 prompt: "--ar 16:9 --stylize 250 --v 6.0",
@@ -306,7 +327,7 @@
                 cons: ["디스코드 사용 불편", "월 구독 필수"]
             },
             {
-                name: "Ideogram", tag: "Freemium", 
+                name: "Ideogram", tag: "Freemium", url: "https://ideogram.ai/",
                 desc: "타이포그래피 특화. 이미지 내 텍스트(철자)를 정확히 구현.",
                 use: "글자가 들어간 티셔츠, 로고, 포스터 디자인",
                 prompt: "\"Neon Sign\"이라고 적힌 간판을 그려줘.",
@@ -314,7 +335,7 @@
                 cons: ["인물 실사는 미드저니보다 약함"]
             },
             {
-                name: "Flux.1", tag: "Free", 
+                name: "Flux.1", tag: "Free", url: "https://blackforestlabs.ai/",
                 desc: "오픈소스 최강자. 미드저니급 퀄리티를 로컬에서 구동.",
                 use: "검열 없는 이미지 생성, 로컬 PC 활용",
                 prompt: "Hyper-realistic portrait, 8k, detailed texture.",
@@ -326,7 +347,7 @@
         // 4. 글쓰기·정리
         "writing": [
             {
-                name: "ChatGPT (4o)", tag: "Freemium", 
+                name: "ChatGPT (4o)", tag: "Freemium", url: "https://chatgpt.com/",
                 desc: "범용 LLM 파트너. 코딩, 이미지, 분석을 한 채팅방에서 처리.",
                 use: "아이디어 발상, 초안 작성, 회의록 요약",
                 prompt: "[페르소나] 10년차 에디터로서, 이 회의록을 CEO 보고용으로 요약해줘.",
@@ -334,7 +355,7 @@
                 cons: ["최신 정보 반영 느림", "할루시네이션"]
             },
             {
-                name: "Claude 3.5 Sonnet", tag: "Paid", 
+                name: "Claude 3.5 Sonnet", tag: "Paid", url: "https://claude.ai/",
                 desc: "장문 특화. 가장 자연스러운 한국어 작문과 긴 문맥 이해.",
                 use: "보고서 작성, 논문 분석, 문학적 글쓰기",
                 prompt: "이 논문의 논리적 허점을 찾고 서론-본론-결론으로 요약해줘.",
@@ -342,7 +363,7 @@
                 cons: ["무료 메시지 횟수 적음", "검색 기능 약함"]
             },
             {
-                name: "Gemini", tag: "Freemium", 
+                name: "Gemini", tag: "Freemium", url: "https://gemini.google.com/",
                 desc: "구글 연동. 유튜브 영상 요약 및 구글 드라이브 문서 참조.",
                 use: "유튜브 학습, 구글 워크스페이스 업무",
                 prompt: "이 유튜브 영상 링크 내용을 3줄로 요약해줘.",
@@ -354,7 +375,7 @@
         // 5. 바이브 코딩 (개발)
         "coding": [
             {
-                name: "Cursor", tag: "Freemium", 
+                name: "Cursor", tag: "Freemium", url: "https://cursor.com/",
                 desc: "AI 네이티브 에디터. 탭(Tab)만 누르면 코드 완성.",
                 use: "실제 개발, 코드 리팩토링, 에러 수정",
                 prompt: "Ctrl+K 누르고 '이 함수를 더 효율적으로 짜줘' 입력.",
@@ -362,7 +383,7 @@
                 cons: ["유료 구독 권장(월 $20)"]
             },
             {
-                name: "Replit", tag: "Freemium", 
+                name: "Replit", tag: "Freemium", url: "https://replit.com/",
                 desc: "브라우저 코딩. 설치 없이 아이디어 빌딩부터 배포까지.",
                 use: "간단한 웹사이트 제작, 협업 코딩, 토이 프로젝트",
                 prompt: "자연어로 '할 일 목록 앱 만들어줘' 입력.",
@@ -370,7 +391,7 @@
                 cons: ["복잡한 대형 프로젝트엔 무거움"]
             },
             {
-                name: "v0 (Vercel)", tag: "Freemium", 
+                name: "v0 (Vercel)", tag: "Freemium", url: "https://v0.dev/",
                 desc: "UI 생성기. 텍스트로 React/Tailwind 코드를 즉시 생성.",
                 use: "프론트엔드 UI 프로토타이핑, 디자인 시안 코드화",
                 prompt: "대시보드 UI를 다크 모드로 만들어줘.",
@@ -382,7 +403,7 @@
         // 6. 회의·기록
         "meeting": [
             {
-                name: "Lilys (릴리스)", tag: "Freemium", 
+                name: "Lilys (릴리스)", tag: "Freemium", url: "https://lilys.ai/",
                 desc: "영상 요약. 유튜브/녹음 파일을 블로그 글이나 요약문으로 변환.",
                 use: "강의 노트 정리, 회의록 작성, 팟캐스트 요약",
                 prompt: "유튜브 링크 붙여넣고 '블로그 글 스타일' 선택.",
@@ -390,7 +411,7 @@
                 cons: ["긴 영상 처리 시간 소요"]
             },
             {
-                name: "Otter.ai", tag: "Freemium", 
+                name: "Otter.ai", tag: "Freemium", url: "https://otter.ai/",
                 desc: "실시간 받아쓰기. 영어 회의 녹음 및 화자 분리.",
                 use: "글로벌 미팅, 영어 강의 녹취",
                 prompt: "Zoom/Google Meet 연동하여 자동 기록.",
@@ -402,7 +423,7 @@
         // 7. 영상 생성·편집 (편집 툴)
         "video_edit": [
             {
-                name: "Vrew", tag: "Freemium", 
+                name: "Vrew", tag: "Freemium", url: "https://vrew.voyagerx.com/",
                 desc: "텍스트 기반 편집. 워드 치듯이 영상을 편집하는 툴.",
                 use: "유튜브 자막 작업, 컷 편집, AI 목소리 삽입",
                 prompt: "대본을 입력하면 AI가 이미지와 목소리를 맞춰줌.",
@@ -410,7 +431,7 @@
                 cons: ["디자인 템플릿의 한계"]
             },
             {
-                name: "CapCut (AI)", tag: "Free", 
+                name: "CapCut (AI)", tag: "Free", url: "https://www.capcut.com/",
                 desc: "숏폼 제왕. 트렌디한 AI 효과와 템플릿 다수.",
                 use: "틱톡/릴스/쇼츠 편집, 자동 캡션",
                 prompt: "AutoCaption 기능으로 자막 자동 생성.",
@@ -422,7 +443,7 @@
         // 8. 만화·스토리
         "manga": [
             {
-                name: "Story Tribe", tag: "Freemium", 
+                name: "Story Tribe", tag: "Freemium", url: "https://storytribeapp.com/",
                 desc: "콘티/스토리보드. 캐릭터 일관성을 유지하며 컷 생성.",
                 use: "광고 콘티, 웹툰 초안, 스토리 기획",
                 prompt: "캐릭터 설정을 저장하고 '학교에 간 철수' 생성.",
@@ -434,7 +455,7 @@
         // 9. 음악 생성
         "music": [
             {
-                name: "Suno AI", tag: "Freemium", 
+                name: "Suno AI", tag: "Freemium", url: "https://suno.com/",
                 desc: "작곡/보컬 생성. 가사만 입력하면 노래가 나옴.",
                 use: "영상 배경음악, 로고송, 개인 소장용 노래",
                 prompt: "K-pop style, upbeat, female vocal.",
@@ -442,7 +463,7 @@
                 cons: ["무료 버전 저작권 소유 불가"]
             },
             {
-                name: "Udio", tag: "Freemium", 
+                name: "Udio", tag: "Freemium", url: "https://www.udio.com/",
                 desc: "고음질 음악. 편집 기능이 강력한 경쟁자.",
                 use: "고품질 인스트루멘탈, 특정 장르 음악",
                 prompt: "Intro, Verse, Chorus 섹션별로 생성 가능.",
@@ -454,7 +475,7 @@
         // 10. 자동화·에이전트
         "automation": [
             {
-                name: "Zapier", tag: "Freemium", 
+                name: "Zapier", tag: "Freemium", url: "https://zapier.com/",
                 desc: "앱 연동 자동화. 'If This Then That' 논리로 연결.",
                 use: "지메일 오면 슬랙 알림, 폼 작성 시 시트 저장",
                 prompt: "노코드(No-code)로 드래그 앤 드롭 설정.",
@@ -462,7 +483,7 @@
                 cons: ["복잡한 로직은 비쌈"]
             },
             {
-                name: "Dify", tag: "OpenSource", 
+                name: "Dify", tag: "OpenSource", url: "https://dify.ai/",
                 desc: "AI 에이전트 빌더. RAG 및 챗봇 워크플로우 제작.",
                 use: "사내 지식 챗봇, 고객 응대 AI 만들기",
                 prompt: "지식베이스(PDF)를 업로드하고 챗봇 생성.",
@@ -474,7 +495,7 @@
         // 11. 시각화 / PPT
         "ppt": [
             {
-                name: "Gamma", tag: "Freemium", 
+                name: "Gamma", tag: "Freemium", url: "https://gamma.app/",
                 desc: "PPT 생성 혁명. 텍스트만 넣으면 디자인된 슬라이드 완성.",
                 use: "급한 제안서 초안, 발표 자료 구조 잡기",
                 prompt: "개조식 목차를 입력하면 더 깔끔하게 나옴.",
@@ -482,7 +503,7 @@
                 cons: ["세밀한 레이아웃 수정 불편"]
             },
             {
-                name: "Napkin", tag: "Paid", 
+                name: "Napkin", tag: "Paid", url: "https://www.napkin.ai/",
                 desc: "도식화 툴. 텍스트를 심플한 다이어그램으로 변환.",
                 use: "PPT에 들어갈 설명 그림, 복잡한 개념 시각화",
                 prompt: "문단을 복사해 넣으면 알아서 그림으로 변환.",
@@ -494,7 +515,7 @@
         // 12. 리서치
         "research": [
             {
-                name: "Perplexity", tag: "Freemium", 
+                name: "Perplexity", tag: "Freemium", url: "https://www.perplexity.ai/",
                 desc: "AI 검색 엔진. 실시간 웹 검색 및 출처 제공.",
                 use: "팩트 체크, 시장 조사, 최신 뉴스 확인",
                 prompt: "\"2025년 AI 트렌드 (출처 포함)\" 검색.",
@@ -502,7 +523,7 @@
                 cons: ["심층 분석보다는 팩트 나열"]
             },
             {
-                name: "Genspark", tag: "Beta", 
+                name: "Genspark", tag: "Beta", url: "https://www.genspark.ai/",
                 desc: "스파크페이지. 검색 결과를 하나의 요약 페이지로 생성.",
                 use: "여행 계획(표), 제품 비교(A vs B)",
                 prompt: "도쿄 3박 4일 여행 코스 짜줘.",
@@ -514,7 +535,7 @@
         // 13. 웹 / UI / UX
         "uiux": [
             {
-                name: "Figma (+AI)", tag: "Freemium", 
+                name: "Figma (+AI)", tag: "Freemium", url: "https://www.figma.com/",
                 desc: "디자인 표준. AI로 레이아웃 자동화 및 더미 데이터 채우기.",
                 use: "최종 UI 디자인, 개발자 협업",
                 prompt: "Make auto layout for these buttons.",
@@ -522,7 +543,7 @@
                 cons: ["배우는 데 시간 걸림"]
             },
             {
-                name: "Uizard", tag: "Freemium", 
+                name: "Uizard", tag: "Freemium", url: "https://uizard.io/",
                 desc: "스케치 변환. 손그림을 올리면 앱 디자인으로 바뀜.",
                 use: "기획자 와이어프레임, 빠른 시안 공유",
                 prompt: "손으로 그린 스케치 사진 업로드.",
@@ -530,7 +551,7 @@
                 cons: ["복잡한 기능 구현 불가"]
             },
             {
-                name: "Galileo", tag: "Paid", 
+                name: "Galileo", tag: "Paid", url: "https://www.usegalileo.ai/",
                 desc: "Text to UI. 텍스트 설명으로 모바일 UI 세트 생성.",
                 use: "디자인 레퍼런스 수집, 영감 얻기",
                 prompt: "Settings page with dark mode.",
@@ -542,37 +563,37 @@
         // 14. 기타 (Sub-Tabs)
         "etc": {
             "trans": [
-                {name: "DeepL", tag: "Freemium", desc: "자연스러운 번역. 뉘앙스 파악 1등.", use: "이메일 번역, 논문 번역", prompt: "파일(.docx) 통째로 업로드.", pros: ["뉘앙스 우수", "파일 번역"], cons: ["무료 글자수 제한"]},
-                {name: "Felo", tag: "Free", desc: "실시간 다국어 검색 번역.", use: "일본어/영어 자료 리서치", prompt: "일본 현지 반응 찾아줘.", pros: ["다국어 검색", "무료"], cons: ["인지도 낮음"]}
+                {name: "DeepL", tag: "Freemium", url: "https://www.deepl.com/", desc: "자연스러운 번역. 뉘앙스 파악 1등.", use: "이메일 번역, 논문 번역", prompt: "파일(.docx) 통째로 업로드.", pros: ["뉘앙스 우수", "파일 번역"], cons: ["무료 글자수 제한"]},
+                {name: "Felo", tag: "Free", url: "https://felo.ai/", desc: "실시간 다국어 검색 번역.", use: "일본어/영어 자료 리서치", prompt: "일본 현지 반응 찾아줘.", pros: ["다국어 검색", "무료"], cons: ["인지도 낮음"]}
             ],
             "util": [
-                {name: "Firecrawl", tag: "Freemium", desc: "웹 크롤링. 웹사이트를 LLM용 마크다운으로 변환.", use: "데이터 수집, RAG 구축", prompt: "URL 입력 후 스크래핑.", pros: ["LLM 학습용 데이터 확보"], cons: ["개발 지식 필요"]}
+                {name: "Firecrawl", tag: "Freemium", url: "https://www.firecrawl.dev/", desc: "웹 크롤링. 웹사이트를 LLM용 마크다운으로 변환.", use: "데이터 수집, RAG 구축", prompt: "URL 입력 후 스크래핑.", pros: ["LLM 학습용 데이터 확보"], cons: ["개발 지식 필요"]}
             ],
             "tts": [
-                {name: "ElevenLabs", tag: "Freemium", desc: "감정 표현 TTS. 가장 사람 같은 목소리.", use: "내레이션, 오디오북", prompt: "Emotion 슬라이더 조절.", pros: ["리얼한 감정", "내 목소리 복제"], cons: ["한국어 억양 가끔 어색"]}
+                {name: "ElevenLabs", tag: "Freemium", url: "https://elevenlabs.io/", desc: "감정 표현 TTS. 가장 사람 같은 목소리.", use: "내레이션, 오디오북", prompt: "Emotion 슬라이더 조절.", pros: ["리얼한 감정", "내 목소리 복제"], cons: ["한국어 억양 가끔 어색"]}
             ],
             "avatar": [
-                {name: "HeyGen", tag: "Paid", desc: "AI 아바타 영상. 사진 1장으로 말하는 영상 생성.", use: "교육 영상, 홍보 영상", prompt: "스크립트 입력 및 아바타 선택.", pros: ["입모양 싱크 완벽"], cons: ["비쌈"]}
+                {name: "HeyGen", tag: "Paid", url: "https://www.heygen.com/", desc: "AI 아바타 영상. 사진 1장으로 말하는 영상 생성.", use: "교육 영상, 홍보 영상", prompt: "스크립트 입력 및 아바타 선택.", pros: ["입모양 싱크 완벽"], cons: ["비쌈"]}
             ],
             "auto": [
-                {name: "Bardeen", tag: "Freemium", desc: "브라우저 자동화. 크롬 확장프로그램.", use: "링크드인 프로필 긁어오기", prompt: "Scrape this page.", pros: ["브라우저 내 동작"], cons: ["설정 복잡"]}
+                {name: "Bardeen", tag: "Freemium", url: "https://www.bardeen.ai/", desc: "브라우저 자동화. 크롬 확장프로그램.", use: "링크드인 프로필 긁어오기", prompt: "Scrape this page.", pros: ["브라우저 내 동작"], cons: ["설정 복잡"]}
             ],
             "local": [
-                {name: "Ollama", tag: "Free", desc: "로컬 LLM 구동기. 내 PC에서 AI 실행.", use: "보안이 중요한 사내 업무", prompt: "ollama run llama3", pros: ["보안 완벽", "무료"], cons: ["고사양 PC 필요"]},
-                {name: "LM Studio", tag: "Free", desc: "로컬 모델 다운로드/실행 UI.", use: "다양한 모델 테스트", prompt: "검색 후 Download 버튼 클릭.", pros: ["편리한 UI"], cons: ["설치 필요"]}
+                {name: "Ollama", tag: "Free", url: "https://ollama.com/", desc: "로컬 LLM 구동기. 내 PC에서 AI 실행.", use: "보안이 중요한 사내 업무", prompt: "ollama run llama3", pros: ["보안 완벽", "무료"], cons: ["고사양 PC 필요"]},
+                {name: "LM Studio", tag: "Free", url: "https://lmstudio.ai/", desc: "로컬 모델 다운로드/실행 UI.", use: "다양한 모델 테스트", prompt: "검색 후 Download 버튼 클릭.", pros: ["편리한 UI"], cons: ["설치 필요"]}
             ],
             "acad": [ // 연구/논문
-                {name: "Consensus", tag: "Freemium", desc: "과학적 근거 검색. 논문 기반 답변.", use: "리포트 근거 찾기", prompt: "질문 뒤에 'cite papers' 입력.", pros: ["할루시네이션 방지"], cons: ["일반 질문 부적합"]},
-                {name: "ScholarAI", tag: "Freemium", desc: "논문 데이터 분석.", use: "논문 도표 해석", prompt: "PDF 업로드 후 분석.", pros: ["전문적 분석"], cons: ["어려움"]}
+                {name: "Consensus", tag: "Freemium", url: "https://consensus.app/", desc: "과학적 근거 검색. 논문 기반 답변.", use: "리포트 근거 찾기", prompt: "질문 뒤에 'cite papers' 입력.", pros: ["할루시네이션 방지"], cons: ["일반 질문 부적합"]},
+                {name: "ScholarAI", tag: "Freemium", url: "https://scholarai.io/", desc: "논문 데이터 분석.", use: "논문 도표 해석", prompt: "PDF 업로드 후 분석.", pros: ["전문적 분석"], cons: ["어려움"]}
             ],
             "char": [ // 챗봇
-                {name: "Character.ai", tag: "Freemium", desc: "페르소나 챗봇. 다양한 캐릭터와 대화.", use: "영어 회화 연습, 재미", prompt: "상황극 설정.", pros: ["몰입감 높음"], cons: ["정보 정확성 낮음"]}
+                {name: "Character.ai", tag: "Freemium", url: "https://character.ai/", desc: "페르소나 챗봇. 다양한 캐릭터와 대화.", use: "영어 회화 연습, 재미", prompt: "상황극 설정.", pros: ["몰입감 높음"], cons: ["정보 정확성 낮음"]}
             ],
             "univ": [ // 대학생활
-                {name: "Chegg", tag: "Paid", desc: "학습 보조. 문제 풀이 및 해설.", use: "전공 공부, 과제 도움", prompt: "문제 사진 찍어 업로드.", pros: ["상세한 해설"], cons: ["유료"]}
+                {name: "Chegg", tag: "Paid", url: "https://www.chegg.com/", desc: "학습 보조. 문제 풀이 및 해설.", use: "전공 공부, 과제 도움", prompt: "문제 사진 찍어 업로드.", pros: ["상세한 해설"], cons: ["유료"]}
             ],
             "model": [ // 모델/추론
-                {name: "Hugging Face", tag: "Free", desc: "AI 모델 저장소. 모든 모델의 깃허브.", use: "최신 모델 데모 체험", prompt: "Spaces 탭에서 데모 실행.", pros: ["최신 기술 체험"], cons: ["개발자 지향"]}
+                {name: "Hugging Face", tag: "Free", url: "https://huggingface.co/", desc: "AI 모델 저장소. 모든 모델의 깃허브.", use: "최신 모델 데모 체험", prompt: "Spaces 탭에서 데모 실행.", pros: ["최신 기술 체험"], cons: ["개발자 지향"]}
             ]
         }
     };
@@ -671,6 +692,7 @@
             items.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'card';
+                // [추가됨] 하단에 <a href="${item.url}" ...> 추가
                 card.innerHTML = `
                     <div class="card-header">
                         <span class="service-name">${item.name}</span>
@@ -695,6 +717,8 @@
                         <h4 class="cons-title">👎 단점</h4>
                         <ul>${item.cons.map(c => `<li>${c}</li>`).join('')}</ul>
                     </div>
+                    
+                    <a href="${item.url}" target="_blank" class="visit-btn">🌐 서비스 바로가기</a>
                 `;
                 grid.appendChild(card);
             });
